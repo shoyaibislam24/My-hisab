@@ -1,0 +1,96 @@
+/* হাইপার গ্লাস থিম। আগের সাধারণ লুকে ফিরতে index.html থেকে এই ফাইলের <link> লাইনটি মুছুন। */
+:root{
+  --glass:linear-gradient(145deg,#ffffffc2,#ffffff80);
+  --glass-strong:#f7f9ffd9;
+  --edge:#ffffffd9;
+  --shine:inset 0 1px 0 #fff,inset 0 -1px 0 #ffffff59;
+  --shadow:0 2px 6px #1b2f730f,0 14px 36px #1b2f731f;
+  --frost:blur(22px) saturate(180%);
+  --line:#33488c24;--soft:#3b63e01c;--muted:#48526f;--r:24px;
+  --orb1:#7fa2ff;--orb2:#c79bff;--orb3:#6fe0e8;--base:#e9eeff;
+}
+:root[data-theme=dark]{
+  --glass:linear-gradient(145deg,#2b386b8c,#141c3f80);
+  --glass-strong:#151d3fe0;
+  --edge:#ffffff24;
+  --shine:inset 0 1px 0 #ffffff2e,inset 0 -1px 0 #ffffff0d;
+  --shadow:0 16px 40px #00000073;
+  --line:#ffffff1c;--soft:#7d9bff26;--muted:#b3bddb;
+  --orb1:#2743c9;--orb2:#6a2fb5;--orb3:#0d7f93;--base:#070b1c;
+}
+html{background:var(--base)}
+body{background:transparent;min-height:100vh}
+body::before{content:'';position:fixed;inset:-12vmax;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(38vmax 38vmax at 22% 18%,var(--orb1),transparent 70%),
+    radial-gradient(34vmax 34vmax at 82% 28%,var(--orb2),transparent 70%),
+    radial-gradient(40vmax 40vmax at 60% 88%,var(--orb3),transparent 70%),
+    radial-gradient(26vmax 26vmax at 12% 82%,var(--orb2),transparent 70%);
+  animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(4vmax,-3vmax,0) scale(1.08)}}
+
+/* কাচের পৃষ্ঠ */
+.card,.stat,.icon,.alert,dialog,#lock form,#bottomnav{
+  background:var(--glass);
+  -webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost);
+  border:1px solid var(--edge);
+  box-shadow:var(--shine),var(--shadow);
+}
+.alert{border-left:5px solid var(--warn)}.alert.over{border-left-color:var(--bad)}
+.stat,.icon,.btn{transition:transform .2s,box-shadow .2s,filter .2s}
+@media (hover:hover){.stat:hover,.icon:hover{transform:translateY(-3px)}}
+.icon{border-radius:14px}
+
+#sidebar{background:linear-gradient(165deg,#2450d6d9,#101f66e6);
+  -webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost);
+  inset:12px auto 12px 12px;border-radius:28px;border:1px solid #ffffff40;
+  box-shadow:inset 0 1px 0 #ffffff59,0 18px 44px #0b165240}
+#sidebar a:hover{background:#ffffff24}
+#sidebar a.on{background:linear-gradient(145deg,#fffffff2,#ffffffcc);box-shadow:0 6px 18px #00104a40}
+.main{margin-left:264px}
+#topbar{background:transparent;-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}
+
+.hero{position:relative;overflow:hidden;border:1px solid #ffffff59;border-radius:28px;
+  background:linear-gradient(125deg,#1d3fc4e6,#4a6cf0d9 55%,#8a5ce8cc);
+  box-shadow:inset 0 1px 0 #ffffff80,0 20px 44px #2a46c455}
+.hero::after{content:'';position:absolute;inset:-60% auto auto -10%;width:70%;height:140%;pointer-events:none;
+  background:radial-gradient(closest-side,#ffffff40,transparent);transform:rotate(-20deg)}
+.hero .btn{position:relative;z-index:1;background:#ffffffe6;color:#1e40af;margin:8px 0 0}
+
+.btn,.mini,.ico,.seg,.keys button{border:1px solid var(--edge);box-shadow:var(--shine)}
+.btn.primary,#fab,.keys button.eq{background:linear-gradient(135deg,#2748cf,#5a78f5);color:#fff;
+  border:1px solid #ffffff59;box-shadow:inset 0 1px 0 #ffffff73,0 8px 20px #2b49c959}
+.btn.danger{border-color:#ffffff40}
+.seg button.on{background:var(--glass-strong)}
+input,select{background:color-mix(in srgb,var(--glass-strong) 70%,transparent);border-color:var(--line);box-shadow:inset 0 2px 5px #1b2f730f}
+select option{background:#fff;color:#141c38}
+:root[data-theme=dark] select option{background:#151d3f;color:#e9edfa}
+.cal button{background:var(--soft);border-color:var(--edge)}
+.cal button.sel{background:#3b63e047}.cal button.today{border-color:var(--brand2)}
+
+/* ডায়ালগে লেখা পড়ার সুবিধার জন্য বেশি অস্বচ্ছ */
+dialog,#lock form,#bottomnav{background:var(--glass-strong)}
+dialog{border-radius:28px}
+dialog::backdrop{background:#0a103059;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#lock{background:linear-gradient(150deg,#1e40afd9,#2b1670e6);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.toast,#updateBar,#tip{border:1px solid #ffffff33;-webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost)}
+.toast,#updateBar{background:#101735d9}.toast.bad{background:#a82323e0}.toast.warn{background:#8a5600e0}
+#fab{border-radius:22px}
+
+@media (max-width:860px){
+  .main{margin-left:0}
+  #sidebar{inset:10px auto 10px 10px}
+  #sidebar{transform:translateX(-108%)}
+  body.menu #sidebar{transform:none}
+  #bottomnav{inset:auto 10px calc(8px + env(safe-area-inset-bottom)) 10px;border-radius:26px;padding:8px 4px}
+  #fab{bottom:calc(32px + env(safe-area-inset-bottom))}
+}
+
+/* ব্লার সমর্থন না থাকলে বা ব্যবহারকারী স্বচ্ছতা কমাতে চাইলে প্রায় অস্বচ্ছ */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  :root{--glass:var(--glass-strong)}
+}
+@media (prefers-reduced-transparency:reduce){
+  :root{--glass:var(--glass-strong)}
+  body::before{display:none}
+}

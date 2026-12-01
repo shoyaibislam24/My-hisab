@@ -1,0 +1,57 @@
+'use strict';
+/* প্রতিটি কী: [বাংলা, English] */
+const DEVELOPER = {name:'Shoyaib Islam', facebook:'https://web.facebook.com/shoyaib.shoyaibislam'};   // অ্যাপ নির্মাতা
+const STR = {
+  developer:['অ্যাপ নির্মাতা','App developer'],
+  app:['My Personal হিসাব','My Personal Hisab'], tagline:['ব্যক্তিগত হিসাব','Personal accounts'],
+  dashboard:['ড্যাশবোর্ড','Dashboard'], income:['আয়','Income'], expense:['ব্যয়','Expense'], history:['লেনদেন','Transactions'],
+  budget:['বাজেট','Budget'], savings:['সঞ্চয়','Savings'], reports:['রিপোর্ট','Reports'], accounts:['অ্যাকাউন্ট','Accounts'],
+  calendar:['ক্যালেন্ডার','Calendar'], calculator:['ক্যালকুলেটর','Calculator'], settings:['সেটিংস','Settings'], menu:['মেনু','Menu'], home:['হোম','Home'],
+  totalBalance:['মোট ব্যালেন্স','Total balance'], balanceHint:['সব অ্যাকাউন্টে খরচযোগ্য টাকা (সঞ্চয় বাদে)','Spendable money in all accounts (savings excluded)'],
+  totalIncome:['মোট আয়','Total income'], totalExpense:['মোট ব্যয়','Total expense'], todayExpense:['আজকের ব্যয়','Today\'s expense'],
+  monthIncome:['এই মাসের আয়','Income this month'], monthExpense:['এই মাসের ব্যয়','Expense this month'], totalSavings:['মোট সঞ্চয়','Total savings'],
+  monthNet:['এই মাসে অবশিষ্ট','Net this month'], last6:['শেষ ৬ মাসের আয় ও ব্যয়','Income and expense, last 6 months'], catChart:['এই মাসের খাতভিত্তিক ব্যয়','This month\'s expense by category'],
+  last14:['শেষ ১৪ দিনের ব্যয়','Expense, last 14 days'], recent:['সাম্প্রতিক লেনদেন','Recent transactions'], viewAll:['সব দেখুন','View all'],
+  add:['যোগ করুন','Add'], addIncome:['আয় যোগ করুন','Add income'], addExpense:['ব্যয় যোগ করুন','Add expense'], addTx:['লেনদেন যোগ করুন','Add transaction'],
+  editTx:['লেনদেন সম্পাদনা','Edit transaction'], transfer:['স্থানান্তর','Transfer'], save:['সংরক্ষণ করুন','Save'], cancel:['বাতিল','Cancel'], edit:['সম্পাদনা','Edit'], del:['মুছুন','Delete'], close:['বন্ধ করুন','Close'], confirm:['নিশ্চিত করুন','Confirm'],
+  amount:['পরিমাণ (৳)','Amount (৳)'], category:['খাত','Category'], date:['তারিখ','Date'], desc:['বিবরণ','Description'], method:['পেমেন্ট মাধ্যম','Payment method'],
+  from:['যে অ্যাকাউন্ট থেকে','From account'], to:['যে অ্যাকাউন্টে','To account'], type:['ধরন','Type'], account:['অ্যাকাউন্ট','Account'], optional:['ঐচ্ছিক','optional'],
+  save_t:['সঞ্চয়ে জমা','Saved to goal'], withdraw_t:['সঞ্চয় থেকে ফেরত','Withdrawn from goal'],
+  today:['আজ','Today'], thisMonth:['এই মাস','This month'], total:['মোট','Total'], count:['টি লেনদেন','transactions'],
+  byCategory:['খাতভিত্তিক হিসাব (এই মাস)','By category (this month)'], categories:['খাতসমূহ','Categories'], newCategory:['নতুন খাতের নাম','New category name'], addCategory:['খাত যোগ করুন','Add category'],
+  search:['বিবরণ, খাত, অ্যাকাউন্ট বা টাকার অঙ্ক খুঁজুন','Search description, category, account or amount'], all:['সব','All'], allCats:['সব খাত','All categories'], allAcc:['সব অ্যাকাউন্ট','All accounts'],
+  fromDate:['শুরুর তারিখ','From date'], toDate:['শেষ তারিখ','To date'], sort:['সাজান','Sort'], newest:['নতুন আগে','Newest first'], oldest:['পুরনো আগে','Oldest first'], clear:['ফিল্টার মুছুন','Clear filters'], more:['আরও দেখুন','Show more'],
+  details:['লেনদেনের বিস্তারিত','Transaction details'], created:['যোগ করা হয়েছে','Added on'],
+  empty:['এখনও কোনো তথ্য নেই।','Nothing here yet.'], noMatch:['ফিল্টারের সাথে মেলে এমন কোনো লেনদেন নেই।','No transactions match these filters.'],
+  welcome:['শুরু করুন: অ্যাকাউন্টে আপনার বর্তমান টাকা বসান, তারপর নিচের + বাটনে আয় বা ব্যয় যোগ করুন।','Start by setting your current money in Accounts, then use the + button to add income or expense.'], setBalances:['প্রারম্ভিক ব্যালেন্স বসান','Set opening balances'],
+  month:['মাস','Month'], monthlyBudget:['মাসিক মোট বাজেট','Total monthly budget'], catBudget:['খাতভিত্তিক বাজেট','Category budgets'], setBudget:['বাজেট নির্ধারণ','Set budget'],
+  spent:['খরচ','Spent'], remaining:['বাকি আছে','Remaining'], exceeded:['বাজেট ছাড়িয়ে গেছে','Over budget'], near:['সীমার কাছাকাছি','Near the limit'], okBudget:['ঠিক আছে','On track'], over:['অতিরিক্ত','Over by'],
+  copyPrev:['আগের মাসের বাজেট কপি করুন','Copy last month\'s budget'], noPrev:['আগের মাসে কোনো বাজেট নেই।','No budget in the previous month.'], budgetHint:['খালি বা ০ রাখলে বাজেট মুছে যাবে।','Leave empty or 0 to remove the budget.'],
+  newGoal:['নতুন লক্ষ্য','New goal'], editGoal:['লক্ষ্য সম্পাদনা','Edit goal'], goalName:['লক্ষ্যের নাম','Goal name'], target:['লক্ষ্য পরিমাণ (৳)','Target amount (৳)'], deadline:['শেষ সময়','Deadline'],
+  addMoney:['টাকা জমা দিন','Add money'], takeMoney:['টাকা তুলুন','Withdraw'], saved:['জমা হয়েছে','Saved'], left:['আরও লাগবে','Still needed'], achieved:['লক্ষ্য পূরণ হয়েছে','Goal reached'], overdue:['সময় শেষ','Deadline passed'], daysLeft:['দিন বাকি','days left'], perMonth:['প্রতি মাসে জমা দরকার','Needed per month'],
+  daily:['দৈনিক','Daily'], weekly:['সাপ্তাহিক','Weekly'], monthly:['মাসিক','Monthly'], yearly:['বাৎসরিক','Yearly'], net:['অবশিষ্ট','Net'], incVsExp:['আয় বনাম ব্যয়','Income vs expense'], expByCat:['খাতভিত্তিক ব্যয়','Expense by category'], incByCat:['খাতভিত্তিক আয়','Income by category'],
+  pdf:['PDF ডাউনলোড','Download PDF'], excel:['Excel ডাউনলোড','Download Excel'], prev:['আগের','Previous'], next:['পরের','Next'], report:['রিপোর্ট','Report'], summary:['সারসংক্ষেপ','Summary'], txList:['লেনদেন তালিকা','Transactions'],
+  newAccount:['নতুন অ্যাকাউন্ট','New account'], editAccount:['অ্যাকাউন্ট সম্পাদনা','Edit account'], accName:['অ্যাকাউন্টের নাম','Account name'], opening:['প্রারম্ভিক ব্যালেন্স (৳)','Opening balance (৳)'], balance:['ব্যালেন্স','Balance'], transferMoney:['টাকা স্থানান্তর','Transfer money'],
+  appearance:['চেহারা ও ভাষা','Appearance and language'], theme:['থিম','Theme'], light:['লাইট','Light'], dark:['ডার্ক','Dark'], language:['ভাষা','Language'],
+  security:['PIN লক','PIN lock'], pinHint:['PIN শুধু স্ক্রিন লক করে; ডেটা এনক্রিপ্ট করে না।','The PIN only locks the screen; it does not encrypt your data.'], setPin:['PIN চালু করুন','Set a PIN'], changePin:['PIN পরিবর্তন','Change PIN'], removePin:['PIN বন্ধ করুন','Remove PIN'], lockNow:['এখনই লক করুন','Lock now'],
+  curPin:['বর্তমান PIN','Current PIN'], newPin:['নতুন PIN (৪–৬ সংখ্যা)','New PIN (4–6 digits)'], againPin:['PIN আবার লিখুন','Repeat PIN'], enterPin:['আপনার PIN লিখুন','Enter your PIN'], unlock:['আনলক করুন','Unlock'], wrongPin:['ভুল PIN','Wrong PIN'], forgot:['PIN ভুলে গেছেন?','Forgot PIN?'], wait:['সেকেন্ড পরে আবার চেষ্টা করুন','seconds, then try again'],
+  forgotText:['PIN উদ্ধার করা যায় না। চালিয়ে গেলে এই ব্রাউজারের সব হিসাব ও PIN মুছে যাবে। পরে ব্যাকআপ ফাইল থেকে ফিরিয়ে আনতে পারবেন।','The PIN cannot be recovered. Continuing erases all data and the PIN in this browser. You can restore a backup file afterwards.'],
+  notifications:['নোটিফিকেশন','Notifications'], browserNotify:['ব্রাউজার নোটিফিকেশন চালু করুন','Enable browser notifications'], notifyOn:['ব্রাউজার নোটিফিকেশন চালু আছে','Browser notifications are on'], notifyNo:['এই ব্রাউজারে অনুমতি পাওয়া যায়নি; অ্যাপের ভেতরের সতর্কতা কাজ করবে।','Permission not available; in-app warnings still work.'], noAlerts:['কোনো সতর্কতা নেই।','No warnings.'],
+  data:['ডেটা ব্যবস্থাপনা','Your data'], dataHint:['সব তথ্য শুধু এই ব্রাউজারে থাকে। ব্রাউজারের ডেটা মুছলে হারিয়ে যাবে, তাই নিয়মিত ব্যাকআপ রাখুন।','Data lives only in this browser. Clearing browser data erases it, so back up regularly.'],
+  backup:['ব্যাকআপ (JSON)','Backup (JSON)'], restore:['রিস্টোর (JSON)','Restore (JSON)'], csv:['CSV এক্সপোর্ট','Export CSV'], reset:['সব ডেটা মুছুন','Reset all data'],
+  restoreAsk:['বর্তমান সব তথ্য ব্যাকআপ ফাইলের তথ্য দিয়ে বদলে যাবে।','All current data will be replaced with the backup.'], restored:['ব্যাকআপ থেকে ফিরিয়ে আনা হয়েছে','Backup restored'], badFile:['ফাইলটি সঠিক ব্যাকআপ নয়। কিছু পরিবর্তন করা হয়নি।','This is not a valid backup. Nothing was changed.'],
+  resetAsk:['সব লেনদেন, বাজেট, লক্ষ্য ও অ্যাকাউন্ট স্থায়ীভাবে মুছে যাবে। নিশ্চিত করতে RESET লিখুন।','All transactions, budgets, goals and accounts will be permanently erased. Type RESET to confirm.'], resetDone:['সব ডেটা মুছে ফেলা হয়েছে','All data erased'],
+  delAsk:['এটি মুছে ফেলবেন? আর ফেরানো যাবে না।','Delete this? It cannot be undone.'], delGoalAsk:['লক্ষ্যটি মুছলে জমা টাকার লেনদেনও মুছে যাবে এবং টাকা অ্যাকাউন্টে ফিরে যাবে।','Deleting this goal also removes its entries, returning the money to your accounts.'],
+  done:['সংরক্ষিত হয়েছে','Saved'], deleted:['মুছে ফেলা হয়েছে','Deleted'],
+  eAmount:['শূন্যের চেয়ে বড় সঠিক পরিমাণ লিখুন।','Enter a valid amount above zero.'], eDate:['সঠিক তারিখ দিন।','Enter a valid date.'], eName:['নাম লিখুন।','Enter a name.'], eDup:['এই নামে আগে থেকেই আছে।','That name already exists.'],
+  eSame:['দুটি আলাদা অ্যাকাউন্ট বেছে নিন।','Choose two different accounts.'], eFunds:['অ্যাকাউন্টে পর্যাপ্ত টাকা নেই।','Not enough money in that account.'], eGoalFunds:['লক্ষ্যে জমার হিসাব ঋণাত্মক হয়ে যাবে।','That would make the goal\'s savings negative.'],
+  eAccUsed:['এই অ্যাকাউন্টে লেনদেন আছে, তাই মোছা যাবে না।','This account has transactions and cannot be deleted.'], eLastAcc:['অন্তত একটি অ্যাকাউন্ট থাকতে হবে।','At least one account is required.'], eCatUsed:['এই খাতে লেনদেন বা বাজেট আছে, তাই মোছা যাবে না।','This category has transactions or budgets and cannot be deleted.'],
+  ePin:['৪ থেকে ৬ সংখ্যার PIN দিন।','Use a PIN of 4 to 6 digits.'], ePinMatch:['দুটি PIN মেলেনি।','The PINs do not match.'], eStore:['সংরক্ষণ করা যায়নি! ব্রাউজারের স্টোরেজ পূর্ণ বা বন্ধ।','Could not save! Browser storage is full or blocked.'], eCorrupt:['সংরক্ষিত ডেটা পড়া যায়নি। একটি কপি আলাদা রাখা হয়েছে।','Saved data could not be read. A copy was kept aside.'],
+  result:['ফলাফল','Result'], useExpense:['ব্যয় হিসেবে যোগ করুন','Add as expense'], calcError:['হিসাবটি সঠিক নয়','Invalid expression'],
+};
+const CATS = {
+  income:{tuition:['টিউশন আয়','Tuition income','🎓'], salary:['বেতন','Salary','💼'], business:['ব্যবসা','Business','🏪'], freelancing:['ফ্রিল্যান্সিং','Freelancing','💻'], gift:['বাবা','Gift','🎁'], other_in:['অন্যান্য','Other','➕']},
+  expense:{food:['খাবার','Food','🍛'], transport:['যাতায়াত','Transport','🚌'], education:['শিক্ষা','Education','📚'], shopping:['কেনাকাটা','Shopping','🛍️'], recharge:['মোবাইল রিচার্জ','Mobile Recharge','📱'], internet:['ইন্টারনেট','Internet','🌐'], medical:['চিকিৎসা','Medical','💊'], family:['পরিবার','Family','👪'], rent:['ভাড়া','Rent','🏠'], entertainment:['বিনোদন','Entertainment','🎬'], other:['অন্যান্য','Other','📦']}
+};
+const ACCOUNT_NAMES = {cash:['নগদ টাকা (ক্যাশ)','Cash'], bank:['ব্যাংক অ্যাকাউন্ট','Bank account'], bkash:['বিকাশ','bKash'], nagad:['নগদ (Nagad)','Nagad'], rocket:['রকেট','Rocket']};
+const ACCOUNT_ICONS = {cash:'💵', bank:'🏦', bkash:'📲', nagad:'📲', rocket:'🚀', custom:'👛'};
